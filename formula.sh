@@ -52,7 +52,7 @@ $linux_intel
       Connect Delias to your agents:
         delias install
       It also picks a model that writes the notes, which is then sent your
-      conversations. To use none: delias install --model none
+      conversations. To choose another: delias setup
     EOS
   end
 
