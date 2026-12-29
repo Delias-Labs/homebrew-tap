@@ -1,0 +1,84 @@
+name: Update
+
+# Points the formula at the latest release, once it installs from it. A release
+# of Delias starts this; the daily run is for when that failed.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.latest.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(gh release view -R Delias-Labs/Delias --json tagName --jq '.tagName | ltrimstr("v")')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          mkdir -p Formula
+          sh formula.sh "$version" > Formula/delias.rb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formula
+          path: Formula/delias.rb
+
+  try:
+    needs: formula
+    strategy:
+      matrix:
+        os: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: formula
+          path: new
+      - name: Install, save and find
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+          HOMEBREW_NO_INSTALL_FROM_API: 1
+        run: |
+          [ "$RUNNER_OS" = macOS ] || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew tap-new --no-git delias-labs/trial
+          cp new/delias.rb "$(brew --repository delias-labs/trial)/Formula/"
+          brew style delias-labs/trial/delias
+          brew install delias-labs/trial/delias
+          brew test delias-labs/trial/delias
+          test "$(delias --version)" = "delias ${{ needs.formula.outputs.version }}"
+          delias install --model none --search-model false
+          delias remember "Releases are cut from the main branch every Friday"
+          delias search "releases Friday" | grep Friday
+          if grep -r Cellar ~/.claude ~/.codex 2>/dev/null; then
+            echo "a hook names the folder of one version"; exit 1
+          fi
+          delias daemon stop
+
+  publish:
+    needs: try
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: formula
+          path: Formula
+      - run: |
+          git add Formula/delias.rb
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Delias $(sed -n 's/^  version "\(.*\)"/\1/p' Formula/delias.rb)"
+          git push
