@@ -38,6 +38,7 @@ jobs:
     # one version, which an upgrade deletes.
     if: needs.formula.outputs.version != '0.1.0'
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
@@ -50,7 +51,6 @@ jobs:
       - name: Install, save and find
         env:
           HOMEBREW_NO_AUTO_UPDATE: 1
-          HOMEBREW_NO_INSTALL_FROM_API: 1
           # Without the search model, which is 471 MB: this looks for words.
           DELIAS_MODEL_URL: ""
         run: |
