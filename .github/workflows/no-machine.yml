@@ -1,0 +1,14 @@
+name: No machine
+
+# Starts an update again when GitHub had no machine to try the formula on.
+on:
+  workflow_run:
+    workflows: [Update]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  again:
+    uses: Delias-Labs/Delias/.github/workflows/no-machine.yml@main
