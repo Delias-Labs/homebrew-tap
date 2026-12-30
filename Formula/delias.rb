@@ -4,28 +4,28 @@
 class Delias < Formula
   desc "Local-first memory for AI agents"
   homepage "https://github.com/Delias-Labs/Delias"
-  version "0.1.1"
+  version "0.1.2"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/Delias-Labs/Delias/releases/download/v0.1.1/delias-aarch64-apple-darwin.tar.gz"
-      sha256 "9d84c70c65c053fd557397aa093362b4d5b1f43055bd1c8edce86923b109be1b"
+      url "https://github.com/Delias-Labs/Delias/releases/download/v0.1.2/delias-aarch64-apple-darwin.tar.gz"
+      sha256 "0f8e812503c18e0cc935247f1b320ba1d29fbc58a9c0ac1220ab596ed339c70a"
     end
     on_intel do
-      url "https://github.com/Delias-Labs/Delias/releases/download/v0.1.1/delias-x86_64-apple-darwin.tar.gz"
-      sha256 "227836052ed175db2317ff75883054c957b0a74fc5d8819c27b4f707bb86b486"
+      url "https://github.com/Delias-Labs/Delias/releases/download/v0.1.2/delias-x86_64-apple-darwin.tar.gz"
+      sha256 "7e927b5ba64d8430f99360e82a9573a9869f14c88276372bc7f262377c8e26d8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Delias-Labs/Delias/releases/download/v0.1.1/delias-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "9d1c9e37426dc1192b44d2a20bdc98c7b86dc0188169c990c4c41528dbdb2442"
+      url "https://github.com/Delias-Labs/Delias/releases/download/v0.1.2/delias-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "0ef067ff6f628df1ed424e73375c1e9ec4c657c09a485a7fddb1ff6810a5c687"
     end
     on_intel do
-      url "https://github.com/Delias-Labs/Delias/releases/download/v0.1.1/delias-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "a1166aaae77c8b09ab7e67034f29a78661e906200406a062b8ac2975fa1c69e5"
+      url "https://github.com/Delias-Labs/Delias/releases/download/v0.1.2/delias-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "d40c6d3a99f957226dd9b7889970ba0039fd39f2783dafae6f1b02d9d5f0f82c"
     end
   end
 
